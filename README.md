@@ -1,43 +1,14 @@
-# Sistema de Acesso — Sala Segura NDA
-## Estúdio de Games | Raspberry Pi + RFID
+# Sistema de Acesso — Sala Segura 
+# Nomes e RA
+Wesley Barbaro -1134832
+Lucas Ferrari - 1134435
+Wendel Barbaro - 1134430
 
----
-
-## Arquivos
-
-| Arquivo             | Função                                      |
-|---------------------|---------------------------------------------|
-| `sistema_rfid.py`   | Lógica principal (RFID + GPIO + SQLite)     |
-| `popular_banco.py`  | Popula o banco com colaboradores de teste   |
-| `interface.py`      | Dashboard web para visualizar os registros  |
-| `sala_seguranca.db` | Banco SQLite (criado automaticamente)       |
-
----
-
-## Instalação na Raspberry Pi
-
-```bash
-# Dependências do leitor RFID
-pip install mfrc522 RPi.GPIO
-```
-
-> No PC/simulação, nenhuma dependência extra é necessária (só Python 3).
-
----
-
-## Como usar
-
-### 1. Popular o banco (primeira vez)
-```bash
-python3 popular_banco.py
-```
 
 ### 2. Rodar o sistema principal
 ```bash
 python3 sistema_rfid.py
 ```
-- **Na Raspberry:** lê automaticamente as tags RFID.
-- **No PC (simulação):** pede o ID da tag pelo terminal.
 
 Para encerrar: **Ctrl+C** → exibe o relatório final.
 
@@ -51,7 +22,7 @@ Acesse no navegador: **http://localhost:8080**
 
 ---
 
-## Tags de teste (popular_banco.py)
+## Tags de teste
 
 | Tag ID      | Nome            | Acesso       |
 |-------------|-----------------|--------------|
@@ -75,16 +46,6 @@ O sistema usa o **último evento do colaborador no dia** para decidir:
 - Último evento = **entrada** → registra **saída**
   - → "Até logo, {nome}" + LED Verde 5s
 
----
-
-## Pinos GPIO (Raspberry Pi — modo BOARD)
-
-| LED         | Pino físico | BCM |
-|-------------|-------------|-----|
-| Verde       | 11          | 17  |
-| Vermelho    | 13          | 27  |
-
----
 
 ## Relatório final (Ctrl+C)
 

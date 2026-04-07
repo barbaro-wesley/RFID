@@ -1,19 +1,12 @@
-#!/usr/bin/env python3
-"""
-popular_banco.py — Popula o banco com colaboradores de teste.
-Execute uma vez antes de rodar o sistema principal.
-"""
 
 import sqlite3
 from sistema_rfid import inicializar_banco, DB_PATH
 
-# Colaboradores: (tag_id, nome, autorizado)
-# autorizado: 1 = pode entrar, 0 = não pode
 COLABORADORES = [
     ("123456789",  "Ana Lima",      1),
     ("987654321",  "Carlos Souza",  1),
     ("111222333",  "Beatriz Costa", 1),
-    ("444555666",  "Diego Martins", 0),  # cadastrado mas sem acesso
+    ("444555666",  "Diego Martins", 0),  
     ("777888999",  "Fernanda Neto", 0),  # cadastrado mas sem acesso
 ]
 

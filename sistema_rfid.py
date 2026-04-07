@@ -10,11 +10,10 @@ import signal
 import sys
 from datetime import datetime
 
-# ─── Importação condicional do hardware ──────────────────────────────────────
-# Se não estiver na Raspberry Pi, usa simulação
+
 try:
-    import RPi.GPIO as GPIO
-    from mfrc522 import SimpleMFRC522
+    import RPi.GPIO as GPIO  # type: ignore
+    from mfrc522 import SimpleMFRC522  # type: ignore
     HARDWARE_DISPONIVEL = True
 except (ImportError, RuntimeError):
     HARDWARE_DISPONIVEL = False
